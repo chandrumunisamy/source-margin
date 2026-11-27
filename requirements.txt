@@ -1,0 +1,7 @@
+fastapi==0.165.0
+numpy==2.5.5
+onnxruntime==1.32.0
+PyMuPDF==2.2
+python-multipart==0.0.34
+tokenizers==0.23.3
+uvicorn==0.54.0

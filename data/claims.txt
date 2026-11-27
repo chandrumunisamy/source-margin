@@ -1,0 +1,97 @@
+# source|expected|category|draft claim|verbatim evidence anchor (blank for insufficient)
+282|supported|number|Real median household income reached $80,610 in 2023.|Real median household income was $80,610 in 2023
+282|contradicted|magnitude|Real median household income was $77,540 in 2023.|Real median household income was $80,610 in 2023
+282|contradicted|direction|Real median household income fell between 2022 and 2023.|Real median household income was $80,610 in 2023
+282|supported|distribution|Household income at the 10th percentile rose 6.7 percent.|increasing 6.7 percent at the 10th percentile
+282|contradicted|number|Household income at the 10th percentile rose 4.6 percent.|increasing 6.7 percent at the 10th percentile
+282|supported|paraphrase|The gender earnings ratio declined among full-time, year-round workers in 2023.|fell to 82.7 percent from 84.0 percent
+282|contradicted|significance|The Gini index changed significantly between 2022 and 2023.|Gini index and income percentile ratios was not significantly different
+282|supported|number|The number of workers grew by 2.2 million between 2022 and 2023.|the number of total workers increased by 2.2 million
+282|insufficient|causality|The increase in median income was caused by a nationwide increase in remote work.|
+282|insufficient|subgroup|Median household income for registered nurses reached a record high in 2023.|
+282|insufficient|unsupported|The Census Bureau expects household income to double by 2030.|
+282|insufficient|scope|Every working household earned more in 2023.|
+283|supported|number|The official poverty rate in 2023 was 11.1 percent.|official poverty rate fell 0.4 percentage points to 11.1 percent
+283|contradicted|number|The official poverty rate in 2023 was 12.9 percent.|official poverty rate fell 0.4 percentage points to 11.1 percent
+283|supported|direction|The supplemental child poverty rate increased in 2023.|The SPM child poverty rate increased
+283|contradicted|direction|The supplemental child poverty rate declined in 2023.|The SPM child poverty rate increased
+283|supported|method|The official poverty threshold is adjusted by family composition.|a national poverty threshold adjusted by family composition
+283|contradicted|metric|The official poverty measure compares after-tax income with its threshold.|defines poverty by comparing pretax money income
+283|supported|number|Social Security lifted 27.6 million people out of supplemental poverty in 2023.|moving 27.6 million individuals out of SPM poverty in 2023
+283|contradicted|unit|Social Security lifted 27.6 billion people out of supplemental poverty in 2023.|moving 27.6 million individuals out of SPM poverty in 2023
+283|insufficient|causality|A housing construction surge caused the official poverty rate to fall in 2023.|
+283|insufficient|unsupported|The report projects the number of people in SPM poverty in 2030.|
+283|insufficient|subgroup|The official poverty rate fell for every occupation in 2023.|
+283|insufficient|scope|Every county reported exactly the national official poverty rate in 2023.|
+284|supported|number|Private health insurance covered 65.4 percent of people in 2023.|at 65.4 percent and 36.3 percent
+284|contradicted|number|Private health insurance covered 36.3 percent of people in 2023.|at 65.4 percent and 36.3 percent
+284|supported|paraphrase|Employment-based insurance was the most prevalent coverage subtype in 2023.|employment-based insurance was the most common
+284|contradicted|subgroup|Medicare was the most common subtype of health insurance in 2023.|employment-based insurance was the most common
+284|supported|direction|The share with direct-purchase coverage increased to 10.2 percent in 2023.|rate of direct-purchase coverage increased by 0.3 percentage points to 10.2 percent
+284|contradicted|direction|The employment-based coverage rate rose in 2023.|employment-based coverage rate declined
+284|supported|definition|Coverage only through the Indian Health Service counts as being uninsured.|people are considered uninsured if they only had coverage
+284|contradicted|definition|Coverage only through the Indian Health Service counts as comprehensive insurance.|IHS coverage is not considered comprehensive
+284|insufficient|causality|Workers switched to direct-purchase coverage primarily because their employers went bankrupt.|
+284|insufficient|subgroup|In 2023 the coverage rate for American musicians exceeded 95 percent.|
+284|insufficient|unsupported|The Census Bureau forecasts universal health insurance by 2050.|
+284|insufficient|unsupported|The typical health insurance deductible rose in 2023.|
+286|supported|number|The nationwide median household income in 2024 was $83,730.|Median household income was $83,730 in 2024
+286|supported|paraphrase|The report's principal income measure excludes taxes and noncash transfers.|money income, which is pretax and does not account for the value of in-kind transfers
+286|supported|subgroup|Median household income increased for Asian households between 2023 and 2024.|median income increased by 5.1 percent for Asian households
+286|supported|number|Hispanic households saw a 5.5 percent increase in median income.|5.5 percent for Hispanic households
+286|supported|scope|The earnings ratio figures compare full-time employees who worked year-round.|For full-time, year-round workers, the female-to-male earnings ratio
+286|supported|number|The female-to-male earnings ratio for full-time, year-round workers was 80.9 percent in 2024.|the female-to-male earnings ratio in 2024 fell to 80.9 percent
+286|supported|method|Unless the report says otherwise, comparative statements passed tests at a 90 percent confidence level.|statistically significant at the 90 percent confidence level unless otherwise noted
+286|contradicted|magnitude|The median household income in 2024 was $837,300.|Median household income was $83,730 in 2024
+286|contradicted|significance|The national median household income rose by a statistically significant amount between 2023 and 2024.|not statistically different from the 2023 estimate of $82,690
+286|contradicted|subgroup|Median income grew 5.5 percent for Asian households between 2023 and 2024.|median income increased by 5.1 percent for Asian households
+286|contradicted|direction|Median household income increased for Black households between 2023 and 2024.|it declined by 3.3 percent for Black households
+286|contradicted|distribution|Income at the 10th percentile increased significantly between 2023 and 2024.|did not significantly change at the 10th and 50th percentiles
+286|contradicted|direction|The female-to-male earnings ratio rose among full-time, year-round workers in 2024.|the female-to-male earnings ratio in 2024 fell to 80.9 percent
+286|contradicted|metric|The main household income estimate includes the value of in-kind transfers.|does not account for the value of in-kind transfers
+286|insufficient|causality|An expansion of remote work caused the increase in incomes at the 90th percentile.|
+286|insufficient|subgroup|The median income for full-time remote workers was $83,730 in 2024.|
+286|insufficient|scope|Every Hispanic household earned more in 2024.|
+286|insufficient|unsupported|Student loan payments took up a growing share of household income in 2024.|
+286|insufficient|causality|The decline in the earnings ratio was caused by a shift toward technology jobs.|
+286|insufficient|unsupported|The national median household income is forecast to exceed $90,000 in 2027.|
+287|supported|number|The 2024 official poverty rate was 10.6 percent.|official poverty rate fell 0.4 percentage points to 10.6 percent
+287|supported|direction|The official poverty rate fell in 2024.|official poverty rate fell 0.4 percentage points to 10.6 percent
+287|supported|significance|The supplemental poverty rate was statistically unchanged in 2024.|SPM rate in 2024 was 12.9 percent, statistically unchanged
+287|supported|paraphrase|Social Security moved 28.7 million people above the supplemental poverty line in 2024.|moving 28.7 million individuals out of SPM poverty in 2024
+287|supported|subgroup|Supplemental poverty rates rose for people aged 65 and over between 2023 and 2024.|SPM rates increased for those 65 years and older
+287|supported|method|The supplemental measure adjusts poverty thresholds for geographic differences in housing expenses.|accounts for geographic variation in housing expenses
+287|supported|metric|The supplemental poverty measure counts noncash benefits as resources.|expanding the definition of resources to include noncash benefits
+287|contradicted|metric|The official poverty rate in 2024 was 12.9 percent.|official poverty rate fell 0.4 percentage points to 10.6 percent
+287|contradicted|direction|The official poverty rate rose in 2024.|official poverty rate fell 0.4 percentage points to 10.6 percent
+287|contradicted|unit|The official poverty rate fell 4 percentage points in 2024.|official poverty rate fell 0.4 percentage points to 10.6 percent
+287|contradicted|significance|The overall supplemental poverty rate increased significantly in 2024.|SPM rate in 2024 was 12.9 percent, statistically unchanged
+287|contradicted|scope|Supplemental poverty rates rose significantly for every group discussed in the report in 2024.|did not change significantly for the other groups
+287|contradicted|number|Social Security moved 27.6 million people out of supplemental poverty in 2024.|moving 28.7 million individuals out of SPM poverty in 2024
+287|contradicted|method|The supplemental measure uses the same poverty threshold regardless of housing costs across regions.|accounts for geographic variation in housing expenses
+287|insufficient|causality|Lower mortgage rates drove the fall in official poverty in 2024.|
+287|insufficient|scope|The official poverty rate fell in every county in 2024.|
+287|insufficient|unsupported|The national poverty rate will fall below 8 percent by 2028.|
+287|insufficient|causality|The supplemental poverty rate rose for older adults because of cuts to pensions.|
+287|insufficient|subgroup|The supplemental poverty rate went up among retired public school teachers in 2024.|
+287|insufficient|unsupported|The Census Bureau estimates how many people would leave poverty under a new federal minimum wage.|
+288|supported|number|Private health insurance covered 66.1 percent of people in 2024.|at 66.1 percent and 35.5 percent
+288|supported|comparison|Private insurance was more common than public insurance in 2024.|private health insurance coverage continued to be more prevalent than public coverage
+288|supported|number|Employment-based health insurance covered 53.8 percent of the population for some or all of 2024.|covering 53.8 percent of the population for some or all
+288|supported|direction|The private coverage rate increased from 2023 to 2024.|private coverage rate increased between 2023 and 2024
+288|supported|unit|The public coverage rate fell by 0.8 percentage points in 2024.|The 2024 public coverage rate was 0.8 percentage points lower
+288|supported|definition|The report counts people with Indian Health Service coverage alone as uninsured.|people are considered uninsured if they only had coverage
+288|supported|method|Respondents reported coverage they had during the preceding calendar year.|during the previous calendar year
+288|contradicted|subgroup|Public health insurance covered 66.1 percent of people in 2024.|at 66.1 percent and 35.5 percent
+288|contradicted|comparison|Public health insurance was more prevalent than private coverage in 2024.|private health insurance coverage continued to be more prevalent than public coverage
+288|contradicted|subgroup|Medicare was the most common subtype of health coverage in 2024.|employment-based insurance was the most common
+288|contradicted|direction|The private coverage rate decreased between 2023 and 2024.|private coverage rate increased between 2023 and 2024
+288|contradicted|direction|The public coverage rate rose by 0.8 percentage points in 2024.|The 2024 public coverage rate was 0.8 percentage points lower
+288|contradicted|definition|The Census Bureau treats Indian Health Service alone as comprehensive insurance.|IHS coverage is not considered comprehensive
+288|contradicted|significance|Medicaid coverage was 17.6 percent higher in 2024 than it was in 2023.|change in Medicaid coverage, which was 1.3 percentage points lower
+288|insufficient|causality|The private coverage rate increased because firms raised the share of premiums they paid.|
+288|insufficient|unsupported|The average health insurance deductible fell in 2024.|
+288|insufficient|subgroup|Most rideshare drivers had employment-based coverage in 2024.|
+288|insufficient|scope|Private insurance coverage expanded in every state in 2024.|
+288|insufficient|unsupported|The Census Bureau projects that Medicare enrollment will double by 2035.|
+288|insufficient|causality|Higher prescription prices caused the public coverage rate to fall.|

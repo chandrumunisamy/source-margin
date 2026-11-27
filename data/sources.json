@@ -1,0 +1,8 @@
+[
+  {"id":"282","split":"development","title":"Income in the United States: 2023","year":2024},
+  {"id":"283","split":"development","title":"Poverty in the United States: 2023","year":2024},
+  {"id":"284","split":"development","title":"Health Insurance Coverage in the United States: 2023","year":2024},
+  {"id":"286","split":"holdout","title":"Income in the United States: 2024","year":2025},
+  {"id":"287","split":"holdout","title":"Poverty in the United States: 2024","year":2025},
+  {"id":"288","split":"holdout","title":"Health Insurance Coverage in the United States: 2024","year":2025}
+]

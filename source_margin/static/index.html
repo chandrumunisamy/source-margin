@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Review a draft against passages from your own PDFs. Inspect every verdict and reproduce the evaluation.">
+  <title>Source Margin — Draft review</title>
+  <link rel="icon" href="/static/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/static/style.css">
+  <script type="module" src="/static/app.js"></script>
+</head>
+<body>
+  <a href="#main" class="skip">Skip to workspace</a>
+  <header class="masthead">
+    <div class="masthead-inner">
+      <a href="#review" class="brand" aria-label="Source Margin home"><img src="/static/mark.svg" alt="" width="28" height="28">Source Margin</a>
+      <nav class="nav" aria-label="Main">
+        <a href="#review" id="nav-review">Review</a>
+        <a href="#evaluation" id="nav-evaluation">Evaluation</a>
+      </nav>
+      <span class="local"><i></i> Runs locally</span>
+    </div>
+  </header>
+  <main id="main">
+    <section id="review" aria-labelledby="review-title">
+      <div class="intro">
+        <div>
+          <h1 id="review-title">Draft review</h1>
+          <p class="lede">Check whether the documents support the claims in your draft.</p>
+        </div>
+        <button id="run" class="primary" disabled>Check draft</button>
+      </div>
+      <div class="source-bar">
+        <div class="source-heading"><span class="sheet-icon" aria-hidden="true"></span><strong>Source pack</strong> <span id="source-count" class="counter">…</span></div>
+        <div id="source-list" class="source-list" aria-label="Active sources"></div>
+        <div class="source-actions">
+          <input id="upload" type="file" multiple accept=".pdf,application/pdf" hidden>
+          <button id="add-pdf" class="secondary">Add PDFs <span aria-hidden="true">+</span></button>
+          <button id="restore" class="text-button" hidden>Restore sample</button>
+        </div>
+      </div>
+      <p id="notice" class="notice" role="status" aria-live="polite"></p>
+      <div class="desk">
+        <section class="draft-pane" aria-label="Draft and extracted claims">
+          <div class="pane-head">
+            <div class="pane-tabs" role="group" aria-label="Draft view">
+              <button id="tab-claims" aria-pressed="true">Claims <span id="claim-count" class="counter">0</span></button>
+              <button id="tab-draft" aria-pressed="false">Edit draft</button>
+            </div>
+            <span id="run-meta" class="run-meta"></span>
+          </div>
+          <div id="claim-list" class="claim-list"></div>
+          <div id="draft-form" class="draft-form" hidden>
+            <label for="draft">Draft text</label>
+            <p id="draft-help">Use one self-contained claim per sentence. Check up to 24 at a time.</p>
+            <textarea id="draft" maxlength="10080" aria-describedby="draft-help" placeholder="Paste a paragraph or put one claim on each line."></textarea>
+          </div>
+        </section>
+        <section class="evidence-pane" aria-labelledby="evidence-title">
+          <div class="pane-head"><h2 id="evidence-title"><span aria-hidden="true">§</span> Evidence</h2><span id="evidence-index" class="run-meta"></span></div>
+          <div class="evidence-body" id="evidence"></div>
+        </section>
+      </div>
+    </section>
+    <section id="evaluation" aria-labelledby="eval-title" hidden>
+      <div class="intro eval-intro">
+        <div>
+          <h1 id="eval-title">Evaluation</h1>
+          <p class="lede">Inspect every prediction on the 2024 Census holdout.</p>
+        </div>
+        <a class="secondary export" href="/api/evaluation" download="source-margin-evaluation.json">Download results</a>
+      </div>
+      <div id="evaluation-content"></div>
+    </section>
+    <footer><span>Verdicts apply to the supplied sources.</span></footer>
+  </main>
+  <dialog id="page-dialog" aria-labelledby="dialog-title">
+    <div class="dialog-head">
+      <div><h2 id="dialog-title">Source page</h2><a id="original" target="_blank" rel="noopener">Open original PDF</a></div>
+      <form method="dialog"><button class="secondary" id="close-page" autofocus>Close <span aria-hidden="true">×</span></button></form>
+    </div>
+    <div id="page-content" class="page-content"></div>
+  </dialog>
+</body>
+</html>
