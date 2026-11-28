@@ -165,7 +165,7 @@ function renderEvidence() {
       <div class="citation"><span><strong>${escape(evidence.title)}</strong> · PDF page ${evidence.page}</span>
         <button class="secondary" data-current-page>View page</button></div>
       <div class="excerpt">${pageMarkup(evidence, state.session)}</div>`
-    : '<p class="empty">Read the retrieved passages to see what the system considered.</p>'}
+    : result.candidates.length ? '<p class="empty">Read the retrieved passages to see what the system considered.</p>' : ""}
     ${candidatesMarkup(result.candidates, "data-candidate")}`;
   if (evidence) cropEvidence(pane.querySelector(".excerpt"), evidence);
 }
