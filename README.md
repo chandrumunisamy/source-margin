@@ -2,6 +2,10 @@
 
 Review a draft against a set of PDFs. Select a claim to read the passage behind its verdict and see where it appears on the original page. The evaluation tab exposes every held-out prediction, including false approvals and correct verdicts with weak citations.
 
+[**Open the live demo**](https://chandrumunisamy.github.io/source-margin/) · [Five-minute reviewer guide](REVIEW.md)
+
+The hosted demo opens on a saved sample. You can edit the draft and run a new check against the three included Census reports. The first live check downloads about 120 MB of browser runtime and model files. Draft inference stays in the browser. Use the local app to check your own PDFs.
+
 ![Source Margin showing a draft claim, its verdict, and highlighted Census evidence](assets/review.png)
 
 ## Run locally
@@ -48,6 +52,17 @@ python -m source_margin.evaluate --output rerun.json
 ```
 
 The rerun recomputes development thresholds, holdout predictions, candidate scores, confusion matrices, and warm per-claim serving time. Latency includes retrieval and batched top-six inference after loading the model and indexing the PDFs. Timing will vary by machine. See [the data notes](data/README.md), [claim labels](data/claims.txt), and [bundled results](data/evaluation.json).
+
+## Hosted demo build
+
+GitHub Actions generates a static site from the same interface, saved evaluation, and Python-extracted passages and page images. The hosted version uses a browser worker and ONNX Runtime Web to run the pinned DeBERTa graph. A parity test checks the browser retrieval and decision rules against the Python evaluation on all 60 holdout claims.
+
+```sh
+npm ci --prefix web --ignore-scripts
+python -m web.build _site
+node --test web/review.test.js
+python -m http.server 8768 --bind 127.0.0.1 --directory _site
+```
 
 ## Limits
 

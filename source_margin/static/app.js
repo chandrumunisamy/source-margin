@@ -1,3 +1,5 @@
+import { hostMode, getDemo, getEvaluation, reviewDraft, sourceUrl, pageUrl } from "./transport.js";
+
 const $ = id => document.getElementById(id);
 const labels = {
   supported: ["Supported", "✓"],
@@ -18,17 +20,6 @@ function escape(value) {
 function pill(verdict) {
   const [label, symbol] = labels[verdict];
   return `<span class="pill ${verdict}"><span aria-hidden="true">${symbol}</span> ${label}</span>`;
-}
-
-async function request(url, options) {
-  const response = await fetch(url, options);
-  const type = response.headers.get("content-type") || "";
-  const body = type.includes("json") ? await response.json() : await response.text();
-  if (!response.ok) {
-    const message = typeof body === "string" ? body : body.detail;
-    throw new Error(typeof message === "string" && message ? message : "The server could not complete the request.");
-  }
-  return body;
 }
 
 function message(text = "", error = false) {
@@ -62,8 +53,8 @@ function renderSources() {
   $("source-count").textContent = String(count);
   $("source-list").innerHTML = files.length
     ? files.map((file, index) => `<span class="source-chip">${escape(file.name)} <button class="remove" data-remove="${index}" aria-label="Remove ${escape(file.name)}">×</button></span>`).join("")
-    : (state.sample?.sources || []).map(source => `<a class="source-chip" href="/api/source/${encodeURIComponent(source.id)}" target="_blank" rel="noopener">${escape(source.title)}</a>`).join("");
-  $("restore").hidden = !state.sample || (!state.dirty && !files.length && $("draft").value === state.sample.draft);
+    : (state.sample?.sources || []).map(source => `<a class="source-chip" href="${sourceUrl(source.id)}" target="_blank" rel="noopener">${escape(source.title)}</a>`).join("");
+  $("restore").hidden = !state.sample || (!state.dirty && !files.length && $("draft").value === state.sample.draft && $("run-meta").textContent === "Sample check");
 }
 
 function markChanged() {
@@ -100,9 +91,8 @@ function renderClaims() {
 }
 
 function pageMarkup(evidence, session) {
-  const path = [session, evidence.source, evidence.page].map(encodeURIComponent).join("/");
   return `<div class="paper-image">
-    <img src="/api/page/${path}" alt="PDF page ${Number(evidence.page)} with the cited words highlighted">
+    <img src="${pageUrl(session, evidence.source, evidence.page)}" alt="PDF page ${Number(evidence.page)} with the cited words highlighted">
     ${evidence.boxes.map(([x1, y1, x2, y2]) => `<span class="box" aria-hidden="true" style="left:${100 * x1}%;top:${100 * y1}%;width:${100 * (x2 - x1)}%;height:${100 * (y2 - y1)}%"></span>`).join("")}
   </div>`;
 }
@@ -110,7 +100,7 @@ function pageMarkup(evidence, session) {
 function imageError(container) {
   const img = container.querySelector("img");
   function fail() {
-    container.innerHTML = '<p class="image-error">This page is unavailable. If you uploaded it, run the check again to reload it.</p>';
+    container.innerHTML = '<p class="image-error">This page could not be loaded. Retry the check or open the original public PDF where available.</p>';
   }
   img.addEventListener("error", fail, {once: true});
   if (img.complete && !img.naturalWidth) fail();
@@ -133,7 +123,7 @@ function openPage(evidence, session, trigger) {
   const dialog = $("page-dialog");
   $("dialog-title").textContent = `${evidence.title} · PDF page ${evidence.page}`;
   $("original").hidden = session !== "demo";
-  if (session === "demo") $("original").href = `/api/source/${encodeURIComponent(evidence.source)}#page=${Number(evidence.page)}`;
+  if (session === "demo") $("original").href = `${sourceUrl(evidence.source)}#page=${Number(evidence.page)}`;
   else $("original").removeAttribute("href");
   $("page-content").innerHTML = pageMarkup(evidence, session);
   lastPageTrigger = trigger;
@@ -183,12 +173,10 @@ function renderEvidence() {
 async function check() {
   if (state.busy || !$("draft").value.trim()) return;
   setBusy(true);
-  message("Checking the draft against the source pack. The first run may download the local model.");
-  const form = new FormData();
-  form.append("draft", $("draft").value);
-  state.files.forEach(file => form.append("sources", file));
+  message(hostMode ? "Preparing browser inference. The first check downloads about 120 MB."
+    : "Checking the draft against the source pack. The first run may download the local model.");
   try {
-    const result = await request("/api/review", {method: "POST", body: form});
+    const result = await reviewDraft($("draft").value, state.files, message);
     state.results = result.results;
     state.session = result.session;
     state.selected = 0;
@@ -306,7 +294,7 @@ async function route() {
   if (!onEvaluation || state.report) return;
   $("evaluation-content").textContent = "Loading evaluation…";
   try {
-    state.report = await request("/api/evaluation");
+    state.report = await getEvaluation();
     renderReport();
   } catch (error) {
     $("evaluation-content").textContent = error.message;
@@ -383,9 +371,14 @@ $("page-dialog").addEventListener("close", () => {
   lastPageTrigger = null;
 });
 window.addEventListener("hashchange", route);
+if (hostMode) {
+  $("add-pdf").hidden = true;
+  $("host-note").hidden = false;
+  $("runtime-label").textContent = "Runs in your browser";
+}
 route();
 try {
-  state.sample = await request("/api/demo");
+  state.sample = await getDemo();
   restore();
 } catch (error) {
   message(error.message, true);
