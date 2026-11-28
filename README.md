@@ -4,7 +4,7 @@ Review a draft against a set of PDFs. Select a claim to read the passage behind 
 
 [**Open the live demo**](https://chandrumunisamy.github.io/source-margin/) · [Five-minute reviewer guide](REVIEW.md)
 
-The hosted demo opens on a saved sample. You can edit the draft and run a new check against the three included Census reports. The first live check downloads about 120 MB of browser runtime and model files. Draft inference stays in the browser. Use the local app to check your own PDFs.
+The hosted demo opens on a saved Census sample. Choose **Add PDFs** to check a draft against your own sources, or edit the sample draft and run it against the bundled reports. PDF parsing and draft inference run in your browser. The first live check downloads about 120 MB of runtime and model files. Use up to five searchable English-language PDFs, 8 MB per file, 20 MB combined, and 50 pages total. **Restore sample** clears the active files and returns to the bundled example.
 
 ![Source Margin showing a draft claim, its verdict, and highlighted Census evidence](assets/review.png)
 
@@ -57,6 +57,8 @@ The rerun recomputes development thresholds, holdout predictions, candidate scor
 
 GitHub Actions generates a static site from the same interface, saved evaluation, and Python-extracted passages and page images. The hosted version uses a browser worker and ONNX Runtime Web to run the pinned DeBERTa graph. A parity test checks the browser retrieval and decision rules against the Python evaluation on all 60 holdout claims.
 
+For uploaded sources, PDF.js extracts horizontal text and renders cited pages on demand. Highlights are based on extracted text coordinates. Files remain in the browser tab. Page images and the parsed source pack are released when the sample is restored or a successful check replaces the pack.
+
 The Evaluation tab shows the saved Python benchmark. In a Chromium run of all 60 claims, live browser inference changed two verdicts and selected a different citation for one other claim. Check the passage before relying on a verdict. Evidence that shares terms with a claim can still be irrelevant.
 
 ```sh
@@ -72,4 +74,4 @@ The system checks one extracted sentence against individual passages, so long co
 
 ## Licenses
 
-Project code is available under [AGPL-3.0](LICENSE). PyMuPDF is distributed under its own AGPL or commercial terms. The upstream model uses Apache 2.0, and the included fonts carry their SIL Open Font licenses. The U.S. Census Bureau is credited for the reports listed in the [data notes](data/README.md).
+Project code is available under [AGPL-3.0](LICENSE). PyMuPDF is distributed under its own AGPL or commercial terms. PDF.js and the upstream model use Apache 2.0, and the included fonts carry their SIL Open Font licenses. The U.S. Census Bureau is credited for the reports listed in the [data notes](data/README.md).

@@ -5,7 +5,7 @@ async function setup() {
   const response = await fetch(new URL("../corpus.json", import.meta.url));
   if (!response.ok) throw new Error("Corpus failed to load");
   const data = await response.json();
-  return {search: makeIndex(data.passages), policy: data.policy};
+  return {sampleSearch: makeIndex(data.passages), policy: data.policy};
 }
 
 let modelPromise;
@@ -40,7 +40,7 @@ async function score(model, tokenizer, claim, ranked) {
   });
 }
 
-self.onmessage = async ({data: draft}) => {
+self.onmessage = async ({data: {draft, passages}}) => {
   const claims = draftClaims(draft);
   if (!claims.length || claims.length > 24 || claims.some(c => c.length > 420)) {
     self.postMessage({error: "Enter 1–24 claims of at most 420 characters each."});
@@ -49,7 +49,8 @@ self.onmessage = async ({data: draft}) => {
   try {
     const start = performance.now();
     setupPromise ??= setup();
-    const {search, policy} = await setupPromise;
+    const {sampleSearch, policy} = await setupPromise;
+    const search = passages ? makeIndex(passages) : sampleSearch;
     const batches = claims.map(search);
     if (batches.some(rows => rows.length)) modelPromise ??= load();
     const loaded = await modelPromise;

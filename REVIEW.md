@@ -22,6 +22,15 @@
 3. Confirm that the verdicts show the new text and the status shows **Checked in …**. Open the insurance citation and confirm that the source compares private and public coverage for the same year.
 4. Use **Restore sample** to return to the original draft. On a phone, also check that you can tap a claim, reach its evidence, and dismiss the PDF viewer.
 
+## Try your own PDF
+
+1. Choose **Add PDFs** and pick a short, searchable English PDF containing a statement you can verify by eye.
+2. In **Edit draft**, paste that statement and add a separate claim about the same subject with a changed number. Click **Check draft**.
+3. Open the cited page and check the text around the highlight. The file name and PDF page should match the document you chose. A high score can still select a quotation about the wrong population or period.
+4. Select **Restore sample** and confirm that the Census reports and the six saved claims return.
+
+If a verdict changes after adding a second document, inspect **Retrieved passages**. The model can mistake an unrelated passage for conflicting evidence and abstain. Rerunning with one PDF helps isolate that failure.
+
 ## Read a failure
 
 1. Open **Evaluation** and choose **False support** in the **Show** menu. Expand the claim that assigns **5.5 percent** income growth to Asian households.
@@ -29,7 +38,7 @@
 3. Choose **Correct verdict, different citation** and inspect the **$837,300** household-income claim. The selected citation is for householders aged 25 or older. A correct verdict can still have inadequate evidence.
 4. Confirm that **Download results** gives you JSON with 60 holdout cases.
 
-Treat a broken link, missing text, a highlight on the wrong line, a stale result after editing, or failure to complete the live check as a demo defect. The two specific errors under Evaluation should be visible. They are documented benchmark findings. The hosted demo uses the bundled source pack. Test your own PDFs through the local setup in the [README](README.md#run-locally).
+Treat a broken link, missing text, a highlight on the wrong line, a stale result after editing, or failure to complete the live check on a supported source as a demo defect. The two specific errors under Evaluation should be visible. They are documented benchmark findings. The public upload accepts searchable English-language prose. Scans, password-protected PDFs, and source packs over 50 pages are outside its scope.
 
 Evaluation shows the saved Python run. Live browser inference can score a passage differently. For example, the saved run incorrectly approved C046, while the browser abstained when I reran the same sentence.
 

@@ -1,4 +1,5 @@
 export const hostMode = false;
+export const clearUploads = () => {};
 
 async function request(url, options) {
   const response = await fetch(url, options);

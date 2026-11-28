@@ -85,6 +85,7 @@ textarea{background:#fffef9;color:var(--ink);resize:vertical;padding:12px 13px;b
 .paper-image img{display:block;width:100%;height:auto}
 .box{position:absolute;background:#f5cf5b80;mix-blend-mode:multiply;border-bottom:1px solid #ac7f1280;pointer-events:none}
 .image-error{padding:12px;color:var(--rust);background:var(--paper)}
+.page-loading{padding:12px;color:var(--muted);font-size:13px}
 .candidates{border-top:1px solid var(--line);margin-top:17px;padding-top:10px}
 summary{font-weight:650;cursor:pointer}
 .candidates summary{font-size:13px;color:var(--green)}

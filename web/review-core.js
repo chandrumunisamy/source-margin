@@ -6,22 +6,22 @@ function tokens(text) {
     .map(word => (/^[a-z]{5,}$/.test(word) ? word.replace(/s$/, "") : word.replace(/[.,]+$/, "")));
 }
 
-export function draftClaims(draft) {
-  const claims = [];
-  for (const line of draft.split(/\r?\n|\r/)) {
-    let start = 0;
-    for (const match of line.matchAll(/[.!?](?:["'”’)])?(?=\s+\S|$)/g)) {
-      const end = match.index + match[0].length;
-      const tail = line.slice(Math.max(start, end - 12), end);
-      if (/\b(?:U\.S|U\.K|e\.g|i\.e|Fig|No|Dr|Mr|Ms|vs|et al)\.$/i.test(tail)) continue;
-      const sentence = line.slice(start, end).trim();
-      if (sentence) claims.push(sentence);
-      start = end;
-    }
-    const rest = line.slice(start).trim();
-    if (rest) claims.push(rest);
+export function* sentenceSpans(text) {
+  let start = 0;
+  for (const match of text.matchAll(/[.!?](?:["'”’)])?(?=\s+\S|$)/g)) {
+    const end = match.index + match[0].length;
+    const tail = text.slice(Math.max(start, end - 12), end);
+    if (/\b(?:U\.S|U\.K|e\.g|i\.e|Fig|No|Dr|Mr|Ms|vs|et al)\.$/i.test(tail)) continue;
+    yield [start, end];
+    start = end;
   }
-  return claims;
+  if (start < text.length) yield [start, text.length];
+}
+
+export function draftClaims(draft) {
+  return draft.split(/\r?\n|\r/).flatMap(line =>
+    Array.from(sentenceSpans(line), ([start, end]) => line.slice(start, end).trim())
+  ).filter(Boolean);
 }
 
 const scale = {thousand: 3, million: 6, billion: 9, trillion: 12};

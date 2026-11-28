@@ -45,7 +45,7 @@ def model_asset(name, expected, out):
 def build(out):
     static = out / "static"
     shutil.copytree(STATIC, static, dirs_exist_ok=True, ignore=shutil.ignore_patterns("index.html"))
-    for name in ("transport.js", "review-worker.js", "review-core.js"):
+    for name in ("transport.js", "review-worker.js", "review-core.js", "pdf-sources.js"):
         shutil.copyfile(WEB / name, static / name)
     vendor = static / "vendor"
     vendor.mkdir(exist_ok=True)
@@ -55,6 +55,14 @@ def build(out):
     shutil.copyfile(transformers / "LICENSE", vendor / "transformers-LICENSE")
     for name in ("LICENSE", "ThirdPartyNotices.txt"):
         shutil.copyfile(Path(onnxruntime.__file__).parent / name, vendor / f"onnxruntime-{name}")
+    pdfjs = WEB / "node_modules/pdfjs-dist"
+    pdf_assets = vendor / "pdfjs"
+    pdf_assets.mkdir(exist_ok=True)
+    for name in ("pdf.min.mjs", "pdf.worker.min.mjs"):
+        shutil.copyfile(pdfjs / "build" / name, pdf_assets / name)
+    shutil.copyfile(pdfjs / "LICENSE", pdf_assets / "LICENSE")
+    for name in ("cmaps", "standard_fonts", "wasm"):
+        shutil.copytree(pdfjs / name, pdf_assets / name, dirs_exist_ok=True)
     # GitHub project sites are hosted below a repository-specific URL prefix.
     html = (STATIC / "index.html").read_text("utf-8").replace('"/static/', '"./static/')
     html = html.replace('"/api/evaluation"', '"./evaluation.json"')

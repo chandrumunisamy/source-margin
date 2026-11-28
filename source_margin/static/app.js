@@ -1,4 +1,4 @@
-import { hostMode, getDemo, getEvaluation, reviewDraft, sourceUrl, pageUrl } from "./transport.js";
+import { hostMode, getDemo, getEvaluation, reviewDraft, sourceUrl, pageUrl, clearUploads } from "./transport.js";
 
 const $ = id => document.getElementById(id);
 const labels = {
@@ -66,6 +66,7 @@ function markChanged() {
 
 function restore() {
   if (!state.sample || state.busy) return;
+  clearUploads();
   state.files = [];
   state.results = state.sample.results;
   state.session = state.sample.session;
@@ -90,20 +91,33 @@ function renderClaims() {
     </button>`).join("") : '<p class="empty">Run a check to see the claims in your draft.</p>';
 }
 
-function pageMarkup(evidence, session) {
+function pageMarkup(evidence) {
   return `<div class="paper-image">
-    <img src="${pageUrl(session, evidence.source, evidence.page)}" alt="PDF page ${Number(evidence.page)} with the cited words highlighted">
+    <img alt="PDF page ${Number(evidence.page)} with the cited words highlighted" hidden>
+    <div class="page-loading" role="status">Loading source page…</div>
     ${evidence.boxes.map(([x1, y1, x2, y2]) => `<span class="box" aria-hidden="true" style="left:${100 * x1}%;top:${100 * y1}%;width:${100 * (x2 - x1)}%;height:${100 * (y2 - y1)}%"></span>`).join("")}
   </div>`;
 }
 
-function imageError(container) {
+async function loadPage(container, evidence, session, ready) {
   const img = container.querySelector("img");
   function fail() {
-    container.innerHTML = '<p class="image-error">This page could not be loaded. Retry the check or open the original public PDF where available.</p>';
+    if (img.isConnected) container.innerHTML = '<p class="image-error">This page could not be loaded. Retry the check or open the original public PDF where available.</p>';
   }
-  img.addEventListener("error", fail, {once: true});
-  if (img.complete && !img.naturalWidth) fail();
+  try {
+    const url = await pageUrl(session, evidence.source, evidence.page);
+    if (!img.isConnected) return;
+    img.addEventListener("load", () => {
+      if (!img.isConnected) return;
+      img.parentElement.querySelector(".page-loading").remove();
+      img.hidden = false;
+      ready?.(img);
+    }, {once: true});
+    img.addEventListener("error", fail, {once: true});
+    img.src = url;
+  } catch {
+    fail();
+  }
 }
 
 function cropEvidence(container, evidence) {
@@ -116,7 +130,6 @@ function cropEvidence(container, evidence) {
     paper.style.top = `-${offset}px`;
   });
   cropObserver.observe(paper);
-  imageError(container);
 }
 
 function openPage(evidence, session, trigger) {
@@ -125,18 +138,14 @@ function openPage(evidence, session, trigger) {
   $("original").hidden = session !== "demo";
   if (session === "demo") $("original").href = `${sourceUrl(evidence.source)}#page=${Number(evidence.page)}`;
   else $("original").removeAttribute("href");
-  $("page-content").innerHTML = pageMarkup(evidence, session);
+  $("page-content").innerHTML = pageMarkup(evidence);
   lastPageTrigger = trigger;
   dialog.showModal();
   dialog.scrollTop = 0;
-  const img = $("page-content").querySelector("img");
-  function position() {
-    if (!dialog.open || !img.isConnected || !img.naturalHeight) return;
+  loadPage($("page-content"), evidence, session, img => {
+    if (!dialog.open) return;
     dialog.scrollTop = Math.max(0, img.clientHeight * (evidence.boxes[0]?.[1] ?? 0) - 130);
-  }
-  img.addEventListener("load", position, {once: true});
-  if (img.complete) position();
-  imageError($("page-content"));
+  });
 }
 
 function candidatesMarkup(items, attr) {
@@ -164,10 +173,14 @@ function renderEvidence() {
     ${evidence ? `<blockquote class="quote">${escape(evidence.quote)}</blockquote>
       <div class="citation"><span><strong>${escape(evidence.title)}</strong> · PDF page ${evidence.page}</span>
         <button class="secondary" data-current-page>View page</button></div>
-      <div class="excerpt">${pageMarkup(evidence, state.session)}</div>`
+      <div class="excerpt">${pageMarkup(evidence)}</div>`
     : result.candidates.length ? '<p class="empty">Read the retrieved passages to see what the system considered.</p>' : ""}
     ${candidatesMarkup(result.candidates, "data-candidate")}`;
-  if (evidence) cropEvidence(pane.querySelector(".excerpt"), evidence);
+  if (evidence) {
+    const excerpt = pane.querySelector(".excerpt");
+    cropEvidence(excerpt, evidence);
+    loadPage(excerpt, evidence, state.session);
+  }
 }
 
 async function check() {
@@ -373,7 +386,6 @@ $("page-dialog").addEventListener("close", () => {
 });
 window.addEventListener("hashchange", route);
 if (hostMode) {
-  $("add-pdf").hidden = true;
   $("host-note").hidden = false;
   $("runtime-label").textContent = "Runs in your browser";
 }
