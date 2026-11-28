@@ -222,6 +222,7 @@ function renderReport() {
         }).join("")}</tbody>
       </table></div>
       <details class="details-method"><summary>Method and limits</summary>
+        ${hostMode ? "<p>This view shows the saved Python benchmark. Live browser inference can produce different scores and verdicts.</p>" : ""}
         <p>${report.development_count} curated claims from the 2023 reports selected the thresholds. The 60 holdout claims use the 2024 editions. Both index PDF pages 7–10 of three reports. Labels were authored for this benchmark and lack independent annotation.</p>
         <p>Support cutoff ${report.policy.support.toFixed(2)} · contradiction cutoff ${report.policy.contradict.toFixed(2)}. The numeric gate checks whether a number and its unit occur in the passage. It can miss wrong entity or period assignments. Model scores are uncalibrated.</p>
         <p>Given the annotated passage, the model matched ${report.gold_given_correct}/${report.gold_count} labels. The splitter recovered ${foot.n - report.missed_claims}/${foot.n} self-contained claims. Warm CPU review time was ${report.latency_ms.p50} ms p50 and ${report.latency_ms.p95} ms p95 per claim after parsing and model startup. All inference runs locally.</p>

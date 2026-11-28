@@ -57,6 +57,8 @@ The rerun recomputes development thresholds, holdout predictions, candidate scor
 
 GitHub Actions generates a static site from the same interface, saved evaluation, and Python-extracted passages and page images. The hosted version uses a browser worker and ONNX Runtime Web to run the pinned DeBERTa graph. A parity test checks the browser retrieval and decision rules against the Python evaluation on all 60 holdout claims.
 
+The Evaluation tab shows the saved Python benchmark. In a Chromium run of all 60 claims, live browser inference changed two verdicts and selected a different citation for one other claim. Check the passage before relying on a verdict. Evidence that shares terms with a claim can still be irrelevant.
+
 ```sh
 npm ci --prefix web --ignore-scripts
 python -m web.build _site

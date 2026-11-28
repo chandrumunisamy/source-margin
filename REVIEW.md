@@ -31,6 +31,8 @@
 
 Treat a broken link, missing text, a highlight on the wrong line, a stale result after editing, or failure to complete the live check as a demo defect. The two specific errors under Evaluation should be visible. They are documented benchmark findings. The hosted demo uses the bundled source pack. Test your own PDFs through the local setup in the [README](README.md#run-locally).
 
+Evaluation shows the saved Python run. Live browser inference can score a passage differently. For example, the saved run incorrectly approved C046, while the browser abstained when I reran the same sentence.
+
 ## Explain it in an interview
 
 “Source Margin checks whether a sentence in a draft is supported by a particular set of PDFs. It finds up to six candidate passages with BM25, a keyword-ranking method. A pretrained DeBERTa model compares each passage with the claim. A separate rule checks that any number used to support the claim is present with the right unit. The system can abstain when it cannot make a clear call, and every decisive result shows the source passage.”
